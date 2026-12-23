@@ -59,6 +59,22 @@ button:hover:not(:disabled),select:hover{border-color:var(--teal)}
 .k.lmk{height:9px;width:9px;background:#9cc4ff;transform:rotate(45deg)}
 .k.tgt{height:11px;width:11px;border-radius:50%;border:2px solid #fff}
 .k.heat{height:10px;background:linear-gradient(90deg,#173443,#4ce8cb)}
+/* traffic */
+.pane .near{height:clamp(320px,56vh,600px)}
+.under.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 22px;align-items:start}
+.intent h3{font-size:13px;font-weight:600;margin-bottom:4px}
+.intent p{font-size:13px;color:#b3cbd0}
+.intent div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 38px;gap:8px;align-items:center;font-size:13px;line-height:1.55}
+.intent div>span:last-child{text-align:right;font-weight:560}
+.intent u{display:block;height:8px;border-radius:4px;background:#1c3b4b;overflow:hidden}
+.intent u i{display:block;height:100%}
+.k.other{border-top:2.5px solid #ff7d7d}.k.go{border-top:2.5px dotted #4ce8cb}
+.k.ell{height:11px;border-radius:50%;border:1.5px solid var(--gold);background:#ffbb4938}
+.k.fan{height:3px;background:linear-gradient(90deg,#6db8ff,#e6f0f1,#ff9d6c)}
+.k.blind{height:11px;background:#04121a;border:1px solid #46606b}
+.k.ring{height:12px;width:12px;border-radius:50%;border:1.5px dashed #ff7d7d}
+.picks.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rule{margin-top:18px}
 /* lower half */
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 36px;padding:24px 0}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
@@ -109,29 +125,33 @@ tr.total td{font-weight:680;border-bottom:0}
 #timer span+span{font-weight:400;color:var(--soft)}
 .layers{display:flex;gap:12px;font-size:14px}
 .layers label{display:flex;gap:5px;align-items:center;cursor:pointer}
-#results{max-width:1360px;margin:auto;padding:8px clamp(12px,3vw,40px) 26px;border-top:1px solid var(--line)}
-#results h2{font-size:clamp(21px,2.3vw,28px);letter-spacing:-.02em;line-height:1.2;margin:16px 0 8px;font-weight:620}
-#results h3{font-size:16px;margin:22px 0 6px;font-weight:640}
-#results p{max-width:74ch;margin-top:10px}
-#results table{margin-top:14px;max-width:980px}
-#results td small{color:var(--soft)}
-#results .questions th:first-child,#results .questions td:first-child{width:34%}
-#results .questions td:nth-child(2){color:var(--soft);font-size:13.5px}
-#results .agents th:first-child{width:28%}
-#results td{vertical-align:top}
-#results th:first-child,#results td:first-child,#results .questions th:nth-child(2),#results .questions td:nth-child(2){text-align:left}
-#results .questions td:nth-child(2){padding-left:12px}
+.findings{max-width:1360px;margin:auto;padding:8px clamp(12px,3vw,40px) 26px;border-top:1px solid var(--line)}
+.findings h2{font-size:clamp(21px,2.3vw,28px);letter-spacing:-.02em;line-height:1.2;margin:16px 0 8px;font-weight:620}
+.findings h3{font-size:16px;margin:22px 0 6px;font-weight:640}
+.findings p{max-width:74ch;margin-top:10px}
+.findings table{margin-top:14px;max-width:980px}
+.findings td small{color:var(--soft)}
+.findings .questions th:first-child,.findings .questions td:first-child{width:34%}
+.findings .questions td:nth-child(2){color:var(--soft);font-size:13.5px}
+.findings .agents th:first-child{width:28%}
+.findings td{vertical-align:top}
+.findings th:first-child,.findings td:first-child,.findings .questions th:nth-child(2),.findings .questions td:nth-child(2){text-align:left}
+.findings .questions td:nth-child(2){padding-left:12px}
 #transport.away{visibility:hidden}
-@media(max-width:700px){#results .questions td:nth-child(2),#results .questions th:nth-child(2){display:none}#results table{font-size:13px}}
+@media(max-width:700px){.findings .questions td:nth-child(2),.findings .questions th:nth-child(2){display:none}.findings table{font-size:13px}}
 footer{padding-block:4px 30px;color:var(--soft);font-size:14.5px}
 footer details{border-top:1px solid var(--line);padding:12px 0}
 footer summary{cursor:pointer;color:var(--ink);font-weight:600}
 footer p{max-width:78ch;margin-top:9px}
 .error{background:#fdf0e3;padding:16px;border-radius:8px}
 @media(max-width:900px){header,#story,.cols{grid-template-columns:minmax(0,1fr)}header{padding-block:20px 14px}h1{max-width:none}.cols{gap:20px}}
+@media(max-width:900px){.under{grid-template-columns:88px 88px minmax(0,1fr)}.under canvas{height:88px}.under.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
  #maps{grid-template-columns:minmax(0,1fr)}
  .pane .map{height:300px}
+ .pane .near{height:360px}
+ .picks.four{grid-template-columns:1fr 1fr}
+ .under.two{grid-template-columns:minmax(0,1fr)}
  #scenes{display:grid;grid-template-columns:1fr 1fr}
  #scenes button{font-size:14px;padding:8px 6px;border-bottom-width:2px}
  .under{grid-template-columns:88px 88px minmax(0,1fr);gap:6px;padding-inline:8px}
@@ -150,17 +170,18 @@ footer p{max-width:78ch;margin-top:9px}
  .layers{gap:9px;font-size:13px}
  body{padding-bottom:100px}
 }
+@media(max-width:350px){.under{grid-template-columns:70px 70px minmax(0,1fr)}.under canvas{height:70px}.under.two{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 <header>
   <h1>An aircraft that decides what to find out</h1>
-  <p class="lede">A simulated reconnaissance aircraft loses GPS inside jammed airspace. It does not know exactly where it is, what the wind is doing, or where its targets are. At each decision it scores its plans by expected free energy: what a plan should achieve, plus what it should teach. These are recordings of whole flights. Beside each one flies the same aircraft without that second part, treating its best guess as the truth.</p>
+  <p class="lede">A simulated reconnaissance aircraft loses GPS inside jammed airspace. It does not know exactly where it is, what the wind is doing, or where its targets are. At each decision it scores its plans by expected free energy: what a plan should achieve, plus what it should teach. These are recordings of whole flights. Beside each one flies the same aircraft with something simpler in charge: one that treats its best guess as the truth or, near other traffic, a fixed rule.</p>
 </header>
 <nav id="scenes" aria-label="Scenes"></nav>
 <main id="viewer" aria-busy="true">
   <section id="story" aria-live="polite"></section>
   <section id="maps" aria-label="Flights"></section>
-  <div class="key">
+  <div class="key mission">
     <span><i class="k true"></i>True track</span>
     <span><i class="k bel"></i>Where it believes it is</span>
     <span><i class="k jam"></i>GPS jammed</span>
@@ -170,17 +191,32 @@ footer p{max-width:78ch;margin-top:9px}
     <span><i class="k tgt"></i>Target (hidden from the agent)</span>
     <span id="cellKey"></span>
   </div>
+  <div class="key traffic">
+    <span><i class="k true"></i>Its own track</span>
+    <span><i class="k other"></i>The other aircraft (hidden from the agent)</span>
+    <span><i class="k ell"></i>Where the agent believes the other aircraft is</span>
+    <span><i class="k fan"></i>Where each intent would take it, thicker if likelier</span>
+    <span><i class="k go"></i>The plan being flown</span>
+    <span><i class="k blind"></i>Its sensor cannot see here</span>
+    <span><i class="k ring"></i><span id="ringKey"></span></span>
+  </div>
   <div class="cols">
     <section id="plan" aria-label="Plan panel"></section>
-    <section id="strips" aria-label="Streams over time">
+    <section id="strips" class="mission" aria-label="Streams over time">
       <div class="strip"><h2>Position uncertainty</h2><p class="read" id="sigmaRead"></p><canvas id="sigma" aria-label="Position uncertainty of both agents over the flight"></canvas></div>
       <div class="strip"><h2>Free energy at each update</h2><p class="read" id="feRead"></p><canvas id="fe" aria-label="Surprise at every belief update of the selected agent"></canvas></div>
       <div class="strip"><h2>Precision, level by level</h2><p class="read" id="precRead"></p><canvas id="prec" aria-label="Precision of the mission level; the tactical and reflex lanes are empty"></canvas></div>
-      <div class="strip" id="tactical"><h2>Traffic</h2><p class="empty">Not built yet. The tactical level will track other aircraft and what they intend, and draw them here. This recording holds an empty stream for it.</p></div>
+      <div class="strip" id="tactical"><h2>Traffic</h2><p class="empty">There was no other traffic in this flight, so this recording's traffic stream is empty. "Keep it in view" shows an encounter.</p></div>
+    </section>
+    <section id="tstrips" class="traffic" aria-label="Streams over time">
+      <div class="strip"><h2>How sure it is of the other aircraft's intent</h2><p class="read" id="tsureRead"></p><canvas id="tsure" aria-label="Highest intent probability of both agents over the encounter"></canvas></div>
+      <div class="strip"><h2>When the other aircraft was in view</h2><canvas id="tview" aria-label="Periods when each agent's sensor could see the other aircraft"></canvas></div>
+      <div class="strip"><h2>Conflict risk</h2><p class="read" id="triskRead"></p><canvas id="trisk" aria-label="Chance of getting too close, for both agents over the encounter"></canvas></div>
     </section>
   </div>
 </main>
-<section id="results" aria-label="Results over many maps"></section>
+<section id="results" class="findings" aria-label="Results over many maps"></section>
+<section id="traffic-results" class="findings" aria-label="Results over many encounters with other aircraft"></section>
 <div id="transport" role="group" aria-label="Playback">
   <button id="prev" aria-label="Previous decision"><svg viewBox="0 0 24 24"><path d="M5 4h2v16H5zM19 4v16L8 12z"/></svg></button>
   <button id="go" aria-label="Play"></button>
@@ -188,12 +224,13 @@ footer p{max-width:78ch;margin-top:9px}
   <div id="line"><div id="ticks"></div><input type="range" id="clock" min="0" step="0.1" value="0" aria-label="Time in the flight" aria-describedby="timer"></div>
   <span id="timer"></span>
   <select id="rate" aria-label="Playback speed"><option value="10">Slow</option><option value="40" selected>Normal</option><option value="160">Fast</option></select>
-  <span class="layers"><label><input type="checkbox" id="truth" checked>Truth</label><label><input type="checkbox" id="heat" checked>Search map</label></span>
+  <span class="layers"><label><input type="checkbox" id="truth" checked>Truth</label><label class="mission"><input type="checkbox" id="heat" checked>Search map</label></span>
 </div>
 <footer>
   <details><summary>How to read this</summary>
     <p>The white aircraft is where it really is. The gold ring is where it believes it is. The agent never sees the white one. The small circle under each map zooms in on the belief: the gold ellipse should contain the true position <span data-later="runs.full.meta.ellipse_prob|pct0"></span> of the time. "Believes within" is the longer half-width of that ellipse. "Off by" is how far the belief really is from the truth.</p>
     <p>The compass shows the wind the agent has estimated, with a wedge for how unsure it is of the direction. The thin white arrow is the true steady wind.</p>
+    <p>In the traffic scene the agent does not know what the other aircraft will do. It holds four possibilities and updates their odds with each sweep of its sensor, once a second. The ellipse is where it believes the other aircraft is, and the lines fanning out show where each possibility would take it. The sensor cannot see behind, in the shaded wedge.</p>
     <p>A nat is a unit of information. Resolving one fair coin flip is worth a little under one nat. Mission outcomes are given values in nats too, so that finding something out and achieving something can be added up. The plan with the lowest G is preferred.</p>
   </details>
   <details><summary>What was recorded, and what was not</summary>
@@ -250,10 +287,19 @@ const SCENES = {
     moments: [['ce_turns_home', 'Best-guess agent turns home'], ['ce_lands', 'Best-guess agent lands']],
     claims: [['scene.event', false], ['scene.predicted', false], ['scene.report.short.ce', false], ['scene.report.short.full', false]]
   },
-  later1: {
+  scene5: {
     name: 'Keep it in view',
-    title: 'Keeping another aircraft in view is not built yet',
-    text: ['The next scene will show an intruder whose intentions are unknown, and an agent that keeps it in its field of view until it can tell what the intruder is doing. It needs the tactical level, which tracks other traffic. That level has not been written, so there is nothing to play here.']
+    title: 'It keeps the other aircraft in sight until it knows what it is doing',
+    text: [
+      'Another aircraft comes in from the left, already turning. The agent can see where it is, but has to infer what it is doing. The full agent edges away, then speeds up, and keeps it in sight. After {{scene.moments[0].t|f0}} seconds it is at least {{scene.report.resolved_at|pct0}} sure that the other aircraft is turning left. Only later, knowing that, does it let it pass out of view for a few seconds.',
+      'The rule-based agent turns away and keeps turning. That puts the other aircraft behind it, where its sensor cannot see. When it loses sight, its best guess is only {{scene.report.rule_sure_at_loss|pct0}} likely, and that guess is wrong.',
+      'Neither got too close, and the rule ended up giving more room: {{scene.report.nearest.rule|km1}} km at the nearest, against {{scene.report.nearest.full|km1}} km. What it lost was the knowledge of what it was avoiding.',
+      'It would be easy to credit the part of the agent that values learning. This scene does not show that. Flown {{scene.report.seeds|f0}} times with different sensor noise, the full agent kept the other aircraft in view {{scene.report.held.full|f0}} times and the rule {{scene.report.held.rule|f0}}. But a version without the learning term did it {{scene.report.held.no_info|f0}} times too, and so did one that trusts its best guess ({{scene.report.held.mli|f0}}).'],
+    moments: [['turns_away', 'Rule-based agent turns away'], ['loses_sight', 'Rule-based agent loses sight of it'], ['resolved', 'Full agent is sure']],
+    claims: [['scene.event', true], ['scene.predicted', true], ['scene.report.lost_separation.full', false], ['scene.report.lost_separation.rule', false],
+      ['scene.report.held.no_info', 10], ['scene.report.held.mli', 10], ['scene.report.held.rule', 0], ['scene.report.seeds', 10],
+      ['scene.report.full_sure_of', 'left'], ['scene.report.rule_guess_at_loss', 'right'], ['scene.report.true_intent', 'left'], ['scene.report.rule_gave_more_room', true],
+      ['scene.report.full_blind_before_sure', 0], ['scene.report.full_blind_only_after', true]]
   },
   later2: {
     name: 'The early dodge',
@@ -279,7 +325,7 @@ const RESULTS = {
   end: [
     'None of the questions came out as predicted. In the conditions chosen to test them, weighing risk with the uncertainty did not clearly cut time under threat, and giving learning a value did not find more targets. The planners failed {{n5.planner_failures|f0}} missions between them, every one by running out of fuel. None of those were in the {{n5.n_wind_cells|f0}} conditions that vary only the wind, so there was no rise with wind to find.',
     'Over all the conditions together, the full agent found slightly more than the best-guess agent ({{n5.full_targets.ce.mean|s2}} targets per map, interval {{n5.full_targets.ce.lo|s2}} to {{n5.full_targets.ce.hi|s2}}) and spent longer inside threat zones than either other planner ({{n5.full_dwell.ce.mean|s1}} s per mission against the best-guess agent, interval {{n5.full_dwell.ce.lo|s1}} to {{n5.full_dwell.ce.hi|s1}}). The longest any planner stayed was {{n5.planner_dwell_max|f0}} s, just inside the {{n5.dwell_limit|f0}} s limit. Neither comparison was among the questions written down in advance, so both are a description, not a finding.',
-    'The likely reason is scale. Over a map tens of kilometres across, the agent rarely knows its position badly enough for the difference to matter. Another aircraft whose intentions are uncertain, a few hundred metres away, is a different matter, and that is what the tactical level is built to test.'],
+    'The likely reason is scale. Over a map tens of kilometres across, the agent rarely knows its position badly enough for the difference to matter. Another aircraft whose intentions are uncertain, a few hundred metres away, is a different matter. That was tested next, below.'],
   claims: [['n5.check_passed', true], ['n5.full_beats_lawnmower_cells', 12], ['n5.n_cells', 12],
     ['n5.hypotheses.a.verdict', 'not supported'], ['n5.hypotheses.b.verdict', 'inconclusive'],
     ['n5.hypotheses.b_did.verdict', 'not supported'], ['n5.hypotheses.c.verdict', 'not supported'],
@@ -289,6 +335,223 @@ const RESULTS = {
     ['n5.agents.full.failures', 2], ['n5.agents.goal_only.failures', 3], ['n5.agents.ce.failures', 2]]
 };
 
+const TRAFFIC = {
+  title: 'What {{n8.n_encounters|f0}} encounters with other aircraft showed',
+  intro: [
+    'Here two or three other aircraft come close at once, and the agent has to guess what each will do. Too close means the same as in the scene above. Four agents flew the same {{n8.n_encounters|f0}} encounters. The full agent weighs everything the others might do and values finding out. The second gives finding out no value. The third plans as if its likeliest guess were true. The fourth follows a fixed rule: turn away. The questions were written down before any of the scored flights.'],
+  agents: [['full', 'Full agent'], ['no_info', 'Without the learning term'], ['mli', 'Trusting its best guess'], ['rule', 'Rule-based agent']],
+  middle: [
+    'The full agent got too close far less often than the rule, and strayed far less from its path to do it. Against the agent that trusts its best guess the gap is smaller, and its interval reaches down to zero. The test set in advance was to beat both, <b>so it was not passed</b>.',
+    'On {{n8.n_ordinary|f0}} encounters like ordinary traffic, with one aircraft at a time, the counts were {{n8.agents.full.ordinary_losses|f0}}, {{n8.agents.no_info.ordinary_losses|f0}}, {{n8.agents.mli.ordinary_losses|f0}} and {{n8.agents.rule.ordinary_losses|f0}}, in the same order.'],
+  questions: [
+    ['h1', 'Does the full agent get too close less often than the rule?', 'share of encounters, rule minus full'],
+    ['h2', 'Less often than an agent that trusts its best guess?', 'share of encounters, best guess minus full'],
+    ['h3', 'Does weighing every possibility help?', 'best guess minus the agent without the learning term'],
+    ['h4', 'Does valuing what it learns help?', 'without the learning term minus full']],
+  link: [
+    ['targets', 'Does telling the mission planner what dodging costs find more targets?', 'targets per mission, told minus not told'],
+    ['losses', 'Does it avoid getting too close?', 'aircraft it got too close to per mission, not told minus told']],
+  end: [
+    'Weighing every possibility did help, but it was paid for: {{n8.hypotheses.h3.deviation.mean|f0}} m more straying per encounter. Valuing what it learns did not help. Any gain or loss from it is smaller than the {{n8.margin|f0}} points set in advance as worth caring about. That is the same answer the missions above gave.',
+    'The last two questions come from {{n8.n_missions|f0}} full missions flown through traffic, each flown twice. Being told what dodging costs did not find more targets, and whether it keeps the aircraft safer is unresolved.',
+    'Those missions also showed a weakness nobody had asked about. Of the {{n8.missions.link.n|f0}} flown with the planner told, {{n8.missions.link.failures|f0}} failed, and of those not told, {{n8.missions.cut.failures|f0}}. All but {{n8.missions.failed_with_fuel|f0}} of these ran out of fuel. In the same conditions with no other traffic, none of {{n8.no_traffic.n|f0}} failed. Dodging uses fuel, and the failures traced since show what happens then. Once the fuel dips into its reserve, the mission planner rates every plan as equally bad, so it goes on searching when it could still fly home. That is a flaw in the planner, not a cost of traffic, and it is not fixed yet.'],
+  claims: [['n8.beats_both', false], ['n8.link_helps', false], ['n8.hypotheses.h1.verdict', 'supported'],
+    ['n8.hypotheses.h2.verdict', 'inconclusive'], ['n8.hypotheses.h2.lo', 0], ['n8.hypotheses.h3.verdict', 'supported'], ['n8.hypotheses.h3.bought', true],
+    ['n8.hypotheses.h4.verdict', 'null shown'], ['n8.hypotheses.targets.verdict', 'null shown'],
+    ['n8.hypotheses.losses.verdict', 'inconclusive'], ['n8.hypotheses.h1.bought', false], ['n8.no_traffic.failures', 0]]
+};
+
+// The tactical view (N8): an encounter with another aircraft, from the
+// `tactical` and `traffic` streams of the recording. Same rules as flight.js:
+// nothing is computed about the flight, numbers go through num(), and the
+// canvases draw no digits. `v` holds the viewer's helpers and its state.
+function trafficView(v) {
+  const {$, num, at, canvas, plane, who, color} = v;
+  const RUN = a => v.doc().runs[a], TAC = a => RUN(a).tactical;
+  const intents = {straight: ['Straight on', '#e6f0f1'], left: ['Turning left', '#6db8ff'],
+    right: ['Turning right', '#ff9d6c'], vertical: ['Climbing or descending', '#b9e36c']};
+  const guess = {straight: 'flying straight on', left: 'turning left', right: 'turning right', vertical: 'climbing or descending'};
+  const doing = {continue: 'Holding its path', left: 'Turning left', right: 'Turning right', 'hard left': 'Turning hard left',
+    'hard right': 'Turning hard right', climb: 'Climbing', descend: 'Descending', slow: 'Slowing down', fast: 'Speeding up'};
+  const chose = {continue: 'hold its path', left: 'turn left', right: 'turn right', 'hard left': 'turn hard left',
+    'hard right': 'turn hard right', climb: 'climb', descend: 'descend', slow: 'slow down', fast: 'speed up'};
+  const short = {continue: 'hold', 'hard left': 'hard left', 'hard right': 'hard right'};
+  const agents = {full: 'Full agent', no_info: 'Without the learning term', mli: 'Trusting its best guess', rule: 'Rule-based agent'};
+  const family = {loss: ['cost', 'Risk of getting too close'], deviation: ['cost', 'Leaving its path'],
+    fuel: ['cost', 'Extra fuel'], information: ['learn', 'Learning what the other aircraft intends (a gain)']};
+  const tone = {cost: '#d0602a', learn: '#009068'};
+  const argmax = m => m.reduce((k, x, i) => x > m[k] ? i : k, 0);
+  let box = null, panelKey = '';
+  const times = a => TAC(a).plans.map(p => p.t);
+  const sweep = (a, t) => at(TAC(a).t, t), decision = (a, t) => at(times(a), t);
+  const act = a => TAC(a).meta.names[TAC(a).plans[decision(a, v.time())].action];
+
+  // ------------------------------------------------------------------ setup
+  function open() {
+    panelKey = '';
+    const xs = [], ys = [], ring = TAC('full').meta.sep_horizontal;
+    for (const a of v.agents()) {
+      const r = RUN(a);
+      for (const s of [r.truth, ...r.traffic.intruders]) { xs.push(...s.x); ys.push(...s.y); }
+      ys.push(Math.min(...r.truth.y) - ring);     // the whole ring stays on the map
+    }
+    const pad = ring / 5;
+    box = {x0: Math.min(...xs) - pad, x1: Math.max(...xs) + pad, y0: Math.min(...ys) - pad, y1: Math.max(...ys) + pad};
+    $('maps').innerHTML = v.agents().map(a => `<div class="pane" style="--who:${color[a]}"><header id="head-${a}"></header>
+      <canvas class="map near" id="tmap-${a}" role="img" aria-label="Close view of the encounter flown by the ${who[a].toLowerCase()}"></canvas>
+      <div class="under two"><div class="intent" id="intent-${a}"></div><dl id="stats-${a}"></dl></div></div>`).join('');
+    const m = 'runs.full.tactical.meta';
+    $('ringKey').innerHTML = `Too close: inside ${num(m + '.sep_horizontal', 'km')} km with under ${num(m + '.sep_vertical', 'f0')} m of height between them`;
+  }
+
+  // ------------------------------------------------------------------- maps
+  function drawMap(a) {
+    const r = RUN(a), tac = r.tactical, m = tac.meta, t = v.time(), i = at(r.truth.t, t), k0 = sweep(a, t);
+    const [g, w, h] = canvas($('tmap-' + a));
+    if (w < 40 || h < 40) return;
+    const k = Math.min(w / (box.x1 - box.x0), h / (box.y1 - box.y0));
+    const X = x => w / 2 + (x - (box.x0 + box.x1) / 2) * k, Y = y => h / 2 - (y - (box.y0 + box.y1) / 2) * k;
+    const truth = $('truth').checked, x = r.truth.x[i], y = r.truth.y[i], psi = r.truth.psi[i];
+    g.lineWidth = 1; g.strokeStyle = '#b4e1ef1c'; g.beginPath();
+    for (let q = Math.ceil((box.x0 - w / k) / 1000) * 1000; X(q) < w; q += 1000) { g.moveTo(X(q), 0); g.lineTo(X(q), h); }
+    for (let q = Math.ceil((box.y0 - h / k) / 1000) * 1000; Y(q) > 0; q += 1000) { g.moveTo(0, Y(q)); g.lineTo(w, Y(q)); }
+    g.stroke();
+    // behind the field of regard: the sensor cannot see here
+    g.beginPath(); g.moveTo(X(x), Y(y));
+    g.arc(X(x), Y(y), 2 * (w + h), -psi + m.half_fov, -psi + 2 * Math.PI - m.half_fov); g.closePath();
+    g.save(); g.clip(); g.fillStyle = '#00000066'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#8fb0bb26'; g.beginPath();
+    for (let q = -h; q < w; q += 11) { g.moveTo(q, h); g.lineTo(q + h, 0); }
+    g.stroke(); g.restore();
+    // the path it was given
+    g.strokeStyle = '#9fc6cc88'; g.setLineDash([2, 6]); g.beginPath(); g.moveTo(X(box.x0) - w, Y(0)); g.lineTo(X(box.x1) + w, Y(0)); g.stroke(); g.setLineDash([]);
+    // separation ring
+    g.beginPath(); g.arc(X(x), Y(y), m.sep_horizontal * k, 0, 7); g.strokeStyle = '#ff7d7d'; g.lineWidth = 1.4; g.setLineDash([7, 5]); g.stroke(); g.setLineDash([]);
+    // the plan being flown
+    const d = tac.plans[decision(a, t)];
+    if (d.chosen) {
+      g.strokeStyle = '#4ce8cb'; g.lineWidth = 2; g.setLineDash([3, 4]); g.beginPath();
+      const j = at(r.truth.t, d.t); g.moveTo(X(r.truth.x[j]), Y(r.truth.y[j]));
+      for (const [px, py] of d.chosen.path) g.lineTo(X(px), Y(py));
+      g.stroke(); g.setLineDash([]);
+    }
+    const line = (xs, ys, c, lw) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); for (let q = 0; q <= i; q++) g.lineTo(X(xs[q]), Y(ys[q])); g.stroke(); };
+    line(r.truth.x, r.truth.y, '#f0fcffb0', 3);
+    if (truth) for (const o of r.traffic.intruders) line(o.x, o.y, '#ff7d7d99', 2);
+    // what it believes: where each intent leads, as strong as it is likely
+    tac.tracks[k0].forEach((tr, q) => {
+      const mu = tac.intent[k0][q];
+      tr.fan.forEach((pts, j) => {
+        g.globalAlpha = .18 + .82 * mu[j]; g.strokeStyle = g.fillStyle = intents[m.intents[j]][1]; g.lineWidth = 1 + 5 * mu[j];
+        g.beginPath(); g.moveTo(X(tr.x), Y(tr.y)); for (const [px, py] of pts) g.lineTo(X(px), Y(py)); g.stroke();
+        const [px, py] = pts.at(-1); g.beginPath(); g.arc(X(px), Y(py), 2 + 3 * mu[j], 0, 7); g.fill();
+      });
+      g.globalAlpha = 1;
+      g.beginPath(); g.ellipse(X(tr.x), Y(tr.y), Math.max(tr.major * k, 5), Math.max(tr.minor * k, 5), -tr.tilt, 0, 7);
+      g.fillStyle = '#ffbb4938'; g.fill(); g.strokeStyle = '#ffc26d'; g.lineWidth = 1.6; g.stroke();
+    });
+    if (truth) for (const o of r.traffic.intruders) plane(g, X(o.x[i]), Y(o.y[i]), o.psi[i], .5, '#ff9c9c');
+    plane(g, X(x), Y(y), psi, w < 420 ? .6 : .75);
+  }
+
+  function pane(a) {
+    const r = RUN(a), tac = r.tactical, t = v.time(), i = at(r.traffic.t, t), k = sweep(a, t), n = decision(a, t);
+    const p = `runs.${a}`, truth = $('truth').checked, seen = r.traffic.intruders[0].in_view[i], mu = tac.intent[k][0];
+    $('head-' + a).innerHTML = `<b>${who[a]}: ${doing[act(a)]}</b><span class="${seen ? '' : 'off'}">${seen ? 'In view' : 'Out of view'}</span>`;
+    $('intent-' + a).innerHTML = `<h3>What it thinks the other aircraft is doing</h3>` + (mu ? tac.meta.intents.map((q, j) =>
+      `<div><span>${intents[q][0]}</span><u><i style="width:${100 * mu[j]}%;background:${intents[q][1]}"></i></u>${num(`${p}.tactical.intent[${k}][0][${j}]`, 'pct0')}</div>`).join('') : '<p>Nothing tracked.</p>');
+    $('stats-' + a).innerHTML = [
+      ['Time', num(`${p}.truth.t[${at(r.truth.t, t)}]`, 'clock')],
+      ['Apart', truth ? num(`${p}.traffic.intruders[0].distance[${i}]`, 'km1') + ' km' : 'hidden'],
+      ['Height gap', truth ? num(`${p}.traffic.intruders[0].above[${i}]`, 'f0') + ' m' : 'hidden'],
+      ['Conflict risk', num(`${p}.tactical.separation_risk[${n}].hold`, 'pct1')]
+    ].map(([q, x]) => `<dt>${q}</dt><dd>${x}</dd>`).join('');
+  }
+
+  // ----------------------------------------------------------------- strips
+  const nights = (q, w, h, y) => { q.strokeStyle = '#cfdbd7'; q.lineWidth = 1; q.beginPath(); q.moveTo(6, y); q.lineTo(w - 6, y); q.stroke(); };
+  function strips() {
+    const id = v.id(), X = v.X, step = (q, ts, ys, Yf, w, c) => {
+      q.strokeStyle = c; q.lineWidth = 2; q.beginPath();
+      ts.forEach((t, i) => { q.lineTo(X(t, w), Yf(ys[i])); q.lineTo(X(ts[i + 1] ?? v.end(), w), Yf(ys[i])); });
+      q.stroke();
+    };
+    v.cached($('tsure'), id, (q, w, h) => {
+      const Yf = p => h - 4 - p * (h - 10); nights(q, w, h, Yf(0));
+      q.setLineDash([4, 4]); q.strokeStyle = '#7b8f92'; q.beginPath(); q.moveTo(6, Yf(TAC('full').meta.resolved)); q.lineTo(w - 6, Yf(TAC('full').meta.resolved)); q.stroke(); q.setLineDash([]);
+      for (const a of v.agents()) step(q, TAC(a).t, TAC(a).intent.map(m => m.length ? Math.max(...m[0]) : 0), Yf, w, color[a]);
+    });
+    v.cached($('trisk'), id, (q, w, h) => {
+      const all = v.agents().flatMap(a => TAC(a).separation_risk.map(r => r.hold)), top = Math.max(...all) || 1, Yf = p => h - 4 - p / top * (h - 10);
+      nights(q, w, h, Yf(0));
+      for (const a of v.agents()) step(q, times(a), TAC(a).separation_risk.map(r => r.hold), Yf, w, color[a]);
+    });
+    v.cached($('tview'), id, (q, w, h) => {
+      q.font = '12px system-ui,sans-serif'; q.textBaseline = 'middle';
+      v.agents().forEach((a, n) => {
+        const tr = RUN(a).traffic, y = 24 + n * (h - 34), s = tr.intruders[0].in_view;
+        q.fillStyle = '#162f36'; q.fillText(who[a], 6, y - 12); nights(q, w, h, y);
+        q.fillStyle = color[a];
+        s.forEach((on, i) => { if (on) q.fillRect(X(tr.t[i], w), y - 4, X(tr.t[i + 1] ?? v.end(), w) - X(tr.t[i], w) + .5, 8); });
+      });
+    });
+    const item = (a, x) => `<span class="item"><i style="background:${color[a]}"></i>${who[a]}: ${x}</span>`;
+    $('tsureRead').innerHTML = v.agents().map(a => {
+      const k = sweep(a, v.time()), mu = TAC(a).intent[k][0];
+      if (!mu) return item(a, 'nothing tracked');
+      const j = argmax(mu);
+      return item(a, `${num(`runs.${a}.tactical.intent[${k}][0][${j}]`, 'pct0')} for ${guess[TAC(a).meta.intents[j]]}`);
+    }).join('') + ` It counts as sure at the dashed line, ${num('runs.full.tactical.meta.resolved', 'pct0')}.`;
+    $('triskRead').innerHTML = v.agents().map(a => item(a, num(`runs.${a}.tactical.separation_risk[${decision(a, v.time())}].hold`, 'pct1'))).join('')
+      + ` The chance of getting too close within ${num('runs.full.tactical.meta.horizon', 'f0')} seconds if it kept to its path, by its own tracker.`;
+  }
+
+  // ------------------------------------------------------------- plan panel
+  function panel() {
+    const a = v.agent(), t = v.time(), n = decision(a, t), key = [v.id(), a, n, v.row()].join();
+    if (key === panelKey) return;
+    panelKey = key;
+    const M = TAC(a).meta, d = TAC(a).plans[n], p = `runs.${a}.tactical.plans[${n}]`, name = k => M.names[k];
+    const same = (x, y) => x.plan.join() === y.plan.join();
+    const list = d.chosen ? [{f: p + '.chosen', v: d.chosen, chosen: true},
+      ...d.top.map((q, k) => ({f: `${p}.top[${k}]`, v: q})).filter(o => !same(o.v, d.chosen)).slice(0, 6)] : [];
+    const alt = list.find(o => o.f === v.row()) || list.find(o => o.v.plan[0] !== d.action) || list[1];
+    const route = q => q.plan.map(k => short[name(k)] || name(k)).join(', ');
+    const cost = T => M.terms.reduce((s, k) => s + Math.max(T[k], 0), 0), gain = T => M.terms.reduce((s, k) => s + Math.max(-T[k], 0), 0);
+    const left = Math.max(...list.map(o => cost(o.v.terms))), wide = left + Math.max(...list.map(o => gain(o.v.terms))) || 1;
+    const bar = T => {                            // geometry only
+      const zero = 100 * left / wide; let out = '', x0 = zero, x1 = zero;
+      M.terms.forEach((k, j) => {
+        const w = 100 * Math.abs(T[k]) / wide; if (!w) return;
+        if (T[k] > 0) x0 -= w;
+        out += `<i style="left:${T[k] > 0 ? x0 : x1}%;width:calc(${w}% - 1px);background:${tone[family[k][0]]};opacity:${1 - .25 * (j % 3)}"></i>`;
+        if (T[k] < 0) x1 += w;
+      });
+      return `<span class="bar" style="--zero:${zero}%">${out}</span>`;
+    };
+    const pick = k => `<div class="${d.picks[k].action !== d.action ? 'differs' : ''}"><small>${agents[k]}</small><b>${doing[name(d.picks[k].action)]}</b></div>`;
+    const cell = (o, k) => `<td class="${o.v.terms[k] === 0 ? 'zero' : ''}">${num(`${o.f}.terms.${k}`, 'f3')}</td>`;
+    const scored = `<h3>The leading plans, three moves of ${num(`runs.${a}.tactical.meta.segment`, 'f0')} seconds each</h3>
+      <div class="legend"><span><i style="background:var(--cost)"></i>costs</span><span><i style="background:var(--learn)"></i>what it should learn</span></div>
+      <div class="rows">${list.map(o => `<button data-row="${o.f}" class="${o.chosen ? 'chosen' : ''}" aria-pressed="${o === alt}"><span class="name">${route(o.v)}</span>${bar(o.v.terms)}<span class="g">${num(o.f + '.G', 'f3')}</span></button>`).join('')}</div>
+      <p class="sub">The number is G, costs minus gains. Lower is better. The chosen plan is in bold. Near-equal plans go to the move already being flown.</p>
+      ${alt ? `<h3>Every term, in nats</h3>
+      <table><thead><tr><th></th><th>Chosen: ${route(d.chosen)}</th><th>${route(alt.v)}</th></tr></thead><tbody>
+        ${M.terms.map(k => `<tr><td>${family[k][1]}</td>${cell(list[0], k)}${cell(alt, k)}</tr>`).join('')}
+        <tr class="total"><td>G</td><td>${num(list[0].f + '.G', 'f3')}</td><td>${num(alt.f + '.G', 'f3')}</td></tr></tbody></table>` : ''}`;
+    $('plan').innerHTML = `
+      <div class="tabs">${v.agents().map(q => `<button data-agent="${q}" aria-pressed="${q === a}">${who[q]}</button>`).join('')}</div>
+      <h2>It chose to ${chose[name(d.action)]}</h2>
+      <p class="sub">Decided at ${num(p + '.t', 'f1')} seconds.${d.chosen ? ` It compared ${num(p + '.n_plans', 'n0')} plans.` : ''}</p>
+      <h3>What each agent would do from this same belief</h3>
+      <div class="picks four">${Object.keys(agents).map(pick).join('')}</div>
+      ${a === 'rule' ? `<p class="sub rule">This agent scores no plans. When another aircraft is within ${num('runs.rule.tactical.meta.rule_range', 'km')} km and closing, it turns away from that side. Otherwise it keeps to its path.</p>`
+        : d.chosen ? scored : '<p class="sub rule">Nothing is tracked yet, so there is nothing to weigh.</p>'}`;
+  }
+  const paint = () => { for (const a of v.agents()) { drawMap(a); pane(a); } strips(); panel(); };
+  return {open, paint, times};
+}
+
 // Plays back replay schema 1.0 (python/interface/replay.py). It computes
 // nothing about the flight: every quantity is a field of the file, read at
 // the last sample at or before the current time. Numbers reach the page only
@@ -296,9 +559,10 @@ const RESULTS = {
 // web/check_replay.py can compare each one with the file. The canvases draw
 // no digits.
 const viewer = (() => {
-  const SCHEMA = '1.0', AGENTS = ['full', 'ce'];
-  const who = {full: 'Full agent', ce: 'Best-guess agent', goal_only: 'Goal-only'};
-  const color = {full: '#009068', ce: '#8651bf'};
+  const SCHEMA = '1.0';
+  let AGENTS = ['full', 'ce'], traffic = null;     // traffic: the tactical view, while an encounter plays
+  const who = {full: 'Full agent', ce: 'Best-guess agent', goal_only: 'Goal-only', rule: 'Rule-based agent'};
+  const color = {full: '#009068', ce: '#8651bf', rule: '#a5620a'};
   const family = {
     ig_nav: ['learn', 'Learn wind and sensor errors'], ig_search: ['learn', 'Learn where targets are'],
     u_confirm: ['gain', 'Confirm a target'], u_detect: ['gain', 'Detect a target'],
@@ -312,10 +576,10 @@ const viewer = (() => {
   const $ = id => document.getElementById(id);
   const cache = {};
   let doc = null, id = '', time = 0, end = 0, agent = 'full', row = null, raf = 0, last = 0;
-  let view = {}, box = null, panelKey = '', current = '', n5 = null;
+  let view = {}, box = null, panelKey = '', current = '', n5 = null, n8 = null;
 
   // ---------------------------------------------------------------- numbers
-  const path = p => p.match(/[^.[\]]+/g).reduce((o, k) => o == null ? o : o[k], p.startsWith('n5.') ? {n5} : doc);
+  const path = p => p.match(/[^.[\]]+/g).reduce((o, k) => o == null ? o : o[k], /^n[58]\./.test(p) ? {n5, n8} : doc);
   const plain = s => /^-0(\.0+)?$/.test(s) ? s.slice(1) : s;
   const two = v => String(v).padStart(2, '0');
   const show = {
@@ -361,7 +625,7 @@ const viewer = (() => {
     while (a < b) { const m = (a + b) >> 1; if (ts[m] <= t + 1e-6) a = m + 1; else b = m; }
     return Math.max(a - 1, 0);
   }
-  const decisionTimes = a => view[a].dt;
+  const decisionTimes = a => traffic ? traffic.times(a) : view[a].dt;
   const decisionIndex = (a, t) => at(view[a].dt, t);
 
   // --------------------------------------------------------------- drawing
@@ -374,11 +638,11 @@ const viewer = (() => {
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
     return [g, w, h];
   }
-  function plane(g, x, y, a, s) {
+  function plane(g, x, y, a, s, fill = '#fff') {
     g.save(); g.translate(x, y); g.rotate(-a); g.scale(s, s); g.beginPath(); g.moveTo(18, 0);
     for (const p of [[6, -2.8], [1, -20], [-3, -20], [-2, -3], [-12, -1.8], [-15, -7], [-17, -7], [-16, 0],
       [-17, 7], [-15, 7], [-12, 1.8], [-2, 3], [-3, 20], [1, 20], [6, 2.8]]) g.lineTo(...p);
-    g.closePath(); g.lineWidth = 2; g.strokeStyle = '#0a2332'; g.stroke(); g.fillStyle = '#fff'; g.fill(); g.restore();
+    g.closePath(); g.lineWidth = 2; g.strokeStyle = '#0a2332'; g.stroke(); g.fillStyle = fill; g.fill(); g.restore();
   }
   function track(g, xs, ys, n, X, Y) {
     const step = Math.max(1, Math.floor(n / 2500));
@@ -471,6 +735,7 @@ const viewer = (() => {
   const X = (t, w) => 6 + t / end * (w - 12);
   function cached(c, key, paint) {                // the static part, drawn once per size
     const [g, w, h] = canvas(c), k = [key, w, h].join();
+    if (w < 40 || h < 40) return;                 // mid-resize: the next paint draws it
     if (c._key !== k) {
       const o = document.createElement('canvas'); o.width = c.width; o.height = c.height;
       const q = o.getContext('2d'); q.scale(c.width / w, c.height / h); paint(q, w, h);
@@ -505,7 +770,7 @@ const viewer = (() => {
     cached($('prec'), id + agent, (q, w, h) => {
       const run = doc.runs[agent], y = k => 22 + k * (h - 28) / 2, stop = run.truth.t.at(-1);
       q.font = '12px system-ui,sans-serif'; q.textBaseline = 'middle';
-      ['Mission', 'Tactical, not built yet', 'Reflex, not built yet'].forEach((s, k) => {
+      ['Mission', 'Tactical, no other traffic in this flight', 'Reflex, not built yet'].forEach((s, k) => {
         q.fillStyle = k ? '#7b8f92' : '#162f36'; q.textAlign = 'left'; q.fillText(s, 6, y(k) - 11);
         if (k) { q.setLineDash([2, 5]); q.strokeStyle = '#a9b9b8'; q.lineWidth = 1; } else { q.strokeStyle = color[agent]; q.lineWidth = 2.5; }
         q.beginPath(); q.moveTo(X(0, w), y(k)); q.lineTo(X(k ? end : stop, w), y(k)); q.stroke(); q.setLineDash([]);
@@ -605,8 +870,8 @@ const viewer = (() => {
   // ------------------------------------------------------------ whole frame
   function paint() {
     if (!doc) return;
-    for (const a of AGENTS) { drawMap(a); pane(a); }
-    drawStrips(); readouts(); panel();
+    if (traffic) traffic.paint();
+    else { for (const a of AGENTS) { drawMap(a); pane(a); } drawStrips(); readouts(); panel(); }
     $('clock').value = time;
     const long = AGENTS.find(a => doc.runs[a].truth.t.at(-1) === end), t = doc.runs[long].truth.t;
     $('timer').innerHTML = `${num(`runs.${long}.truth.t[${at(t, time)}]`, 'clock')}<span> of ${num(`runs.${long}.truth.t[${t.length - 1}]`, 'clock')}</span>`;
@@ -619,7 +884,7 @@ const viewer = (() => {
   function pause() { cancelAnimationFrame(raf); raf = 0; icon(); }
   function seek(t) { pause(); time = Math.max(0, Math.min(t, end)); paint(); }
   function tick(now) {
-    time = Math.min(end, time + Math.min(.1, (now - last) / 1000) * +$('rate').value); last = now;
+    time = Math.min(end, time + Math.min(.1, (now - last) / 1000) * +$('rate').value * (traffic ? .05 : 1)); last = now;
     if (time >= end) { seek(end); return; }
     paint(); raf = requestAnimationFrame(tick);
   }
@@ -673,6 +938,22 @@ const viewer = (() => {
     }
     if (current !== name) return;                  // another scene was chosen meanwhile
     doc = cache[name]; id = name; row = null; panelKey = ''; agent = 'full'; view = {};
+    AGENTS = Object.keys(doc.runs);
+    traffic = doc.runs.full.meta.kind === 'encounter' ? encounter : null;
+    for (const e of document.querySelectorAll('.mission')) e.hidden = !!traffic;
+    for (const e of document.querySelectorAll('.traffic')) e.hidden = !traffic;
+    for (const k of ['cellKey', 'ringKey', 'sigmaRead', 'feRead', 'precRead', 'tsureRead', 'triskRead']) $(k).innerHTML = '';   // nothing of the last scene stays
+    end = Math.max(...AGENTS.map(a => doc.runs[a].truth.t.at(-1)));
+    $('clock').max = end;
+    if (traffic) traffic.open(); else openMission();
+    $('ticks').innerHTML = AGENTS.flatMap(a => decisionTimes(a).map(t => `<i class="${a}" style="left:${100 * t / end}%;--who:${color[a]}"></i>`)).join('');
+    document.querySelectorAll('[data-later]').forEach(e => { const [q, f] = e.dataset.later.split('|'); e.innerHTML = num(q, f); });
+    const v = 'runs.full.meta.provenance';
+    $('prov').innerHTML = `This scene: ${traffic ? 'encounter' : 'map'} <code>${num('scene.fixture', 'str')}</code>, seed ${num('scene.seed', 'str')}, replay schema ${num('schema', 'str')}, simulation commit <code>${num(v + '.commit', 'hash')}</code>.`;
+    story(); seek(0);
+    $('viewer').setAttribute('aria-busy', false);
+  }
+  function openMission() {
     const xs = [], ys = [];
     for (const a of AGENTS) {
       const r = doc.runs[a], b = r.mission.belief, f = r.free_energy;
@@ -684,18 +965,10 @@ const viewer = (() => {
     }
     const c = doc.runs.full.meta.cell;
     box = {x0: Math.min(...xs) - 1.2 * c, x1: Math.max(...xs) + 1.2 * c, y0: Math.min(...ys) - c, y1: Math.max(...ys) + c};
-    end = Math.max(...AGENTS.map(a => doc.runs[a].truth.t.at(-1)));
-    $('clock').max = end;
-    $('ticks').innerHTML = AGENTS.flatMap(a => view[a].dt.map(t => `<i class="${a}" style="left:${100 * t / end}%;--who:${color[a]}"></i>`)).join('');
     $('maps').innerHTML = AGENTS.map(a => `<div class="pane" style="--who:${color[a]}"><header id="head-${a}"></header>
       <canvas class="map" id="map-${a}" role="img" aria-label="Map of the ${who[a].toLowerCase()}'s flight"></canvas>
       <div class="under"><canvas id="zoom-${a}" role="img" aria-label="Zoom on the believed position"></canvas><canvas id="wind-${a}" role="img" aria-label="Wind compass"></canvas><dl id="stats-${a}"></dl></div></div>`).join('');
     $('cellKey').innerHTML = `Grid cells are ${num('runs.full.meta.cell', 'km')} km across`;
-    document.querySelectorAll('[data-later]').forEach(e => { const [q, f] = e.dataset.later.split('|'); e.innerHTML = num(q, f); });
-    const v = 'runs.full.meta.provenance';
-    $('prov').innerHTML = `This scene: map <code>${num('scene.fixture', 'str')}</code>, seed ${num('scene.seed', 'str')}, replay schema ${num('schema', 'str')}, simulation commit <code>${num(v + '.commit', 'hash')}</code>.`;
-    story(); seek(0);
-    $('viewer').setAttribute('aria-busy', false);
   }
   function results() {                            // the N5 sweeps, from replays/n5_results.json
     const R = RESULTS, H = 'n5.hypotheses.', A = 'n5.agents.';
@@ -709,13 +982,38 @@ const viewer = (() => {
       ${R.questions.map(([id, q, m]) => `<tr><td>${q}</td><td>${m}</td><td>${ci(H + id)}</td><td>${num(H + id + '.verdict', 'str')}</td></tr>`).join('')}</tbody></table>
       ${R.end.map(t => `<p>${fill(t)}</p>`).join('')}`;
   }
+  function trafficResults() {                     // H8.1 to H8.6, from replays/n8_results.json
+    const R = TRAFFIC, H = 'n8.hypotheses.', A = 'n8.agents.';
+    const ci = (q, f) => `${num(q + '.mean', f)} <small>[${num(q + '.lo', f)}, ${num(q + '.hi', f)}]</small>`;
+    const ask = (rows, f, level, unit) => `<table class="questions"><thead><tr><th>Question</th><th>Measured as</th><th>${unit} [${num(level, level.includes('link') ? 'pct1' : 'pct0')} interval]</th><th>Result</th></tr></thead><tbody>
+      ${rows.map(([id, q, m]) => `<tr><td>${q}</td><td>${m}</td><td>${ci(H + id, f)}</td><td>${num(H + id + '.verdict', 'str')}</td></tr>`).join('')}</tbody></table>`;
+    $('traffic-results').innerHTML = `<h2>${fill(R.title)}</h2>${R.intro.map(t => `<p>${fill(t)}</p>`).join('')}
+      <table class="agents"><thead><tr><th></th><th>Got too close</th><th>Strayed from its path, typically (m)</th></tr></thead><tbody>
+      ${R.agents.map(([a, name]) => `<tr><td>${name}</td><td>${num(A + a + '.losses', 'f0')} of ${num('n8.n_encounters', 'f0')}</td><td>${num(A + a + '.deviation', 'f0')}</td></tr>`).join('')}</tbody></table>
+      ${R.middle.map(t => `<p>${fill(t)}</p>`).join('')}
+      <h3>The questions written down before the encounters flew</h3>
+      ${ask(R.questions, 's1', 'n8.interval', 'Difference in points')}
+      ${ask(R.link, 's2', 'n8.link_interval', 'Difference')}
+      ${R.end.map(t => `<p>${fill(t)}</p>`).join('')}
+      <p>"Null shown" means any difference is smaller than the size set in advance as worth caring about. "Inconclusive" means these flights cannot tell.</p>`;
+  }
+  const encounter = trafficView({$, num, at, canvas, plane, who, color, cached, X, doc: () => doc, id: () => id,
+    agents: () => AGENTS, time: () => time, end: () => end, agent: () => agent, row: () => row});
   function init() {
     if (window.IntersectionObserver)                // the playback bar steps aside for the results
-      new IntersectionObserver(([e]) => $('transport').classList.toggle('away', e.isIntersecting))
-        .observe($('results'));
+    {
+      const on = new Set(), watch = new IntersectionObserver(es => {
+        for (const e of es) on[e.isIntersecting ? 'add' : 'delete'](e.target);
+        $('transport').classList.toggle('away', on.size > 0);
+      }, {rootMargin: '0px 0px -50% 0px'});
+      for (const e of document.querySelectorAll('.findings')) watch.observe(e);
+    }
     fetch('replays/n5_results.json').then(r => { if (!r.ok) throw Error(); return r.json(); })
       .then(d => { n5 = d; results(); },
             () => { $('results').innerHTML = '<p class="error">The comparison results could not be loaded. Reload the page to try again.</p>'; });
+    fetch('replays/n8_results.json').then(r => { if (!r.ok) throw Error(); return r.json(); })
+      .then(d => { n8 = d; trafficResults(); },
+            () => { $('traffic-results').innerHTML = '<p class="error">The traffic results could not be loaded. Reload the page to try again.</p>'; });
     $('scenes').innerHTML = Object.entries(SCENES).map(([k, s]) => `<button data-scene="${k}" class="${s.moments ? '' : 'later'}">${s.name}</button>`).join('');
     $('scenes').onclick = e => { const b = e.target.closest('button'); if (b) { history.replaceState(null, '', '#' + b.dataset.scene); open(b.dataset.scene); } };
     $('story').onclick = e => {
@@ -727,7 +1025,7 @@ const viewer = (() => {
       if (a) { agent = a.dataset.agent; row = null; paint(); $('plan').querySelector(`[data-agent=${agent}]`).focus(); }
       if (r) { row = r.dataset.row; paint(); $('plan').querySelector(`[data-row="${row}"]`)?.focus(); }
     };
-    for (const c of ['sigma', 'fe', 'prec']) $(c).onclick = e => seek((e.offsetX - 6) / (e.target.clientWidth - 12) * end);
+    for (const c of ['sigma', 'fe', 'prec', 'tsure', 'trisk', 'tview']) $(c).onclick = e => seek((e.offsetX - 6) / (e.target.clientWidth - 12) * end);
     $('clock').oninput = e => seek(+e.target.value);
     $('go').onclick = play; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
     $('truth').onchange = $('heat').onchange = paint;
