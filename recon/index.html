@@ -74,6 +74,11 @@ button:hover:not(:disabled),select:hover{border-color:var(--teal)}
 .k.blind{height:11px;background:#04121a;border:1px solid #46606b}
 .k.ring{height:12px;width:12px;border-radius:50%;border:1.5px dashed #ff7d7d}
 .picks.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k.go.solid{border-top:4px solid #4ce8cb}.k.slow{border-top:4px solid #ff7d7d}.k.path{border-top:2px dotted #9fc6cc}
+.k.wind{border-top:2px solid #8fc7ff}.k.where{height:10px;background:linear-gradient(90deg,#ffc26d55,#ffc26d)}
+.pane .side{height:clamp(280px,42vh,430px)}
+table.triggers th:first-child,table.triggers td:first-child{width:52%}
+.triggers .mute td{color:#7b8f92}
 .rule{margin-top:18px}
 /* lower half */
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 36px;padding:24px 0}
@@ -135,6 +140,8 @@ tr.total td{font-weight:680;border-bottom:0}
 .findings .questions td:nth-child(2){color:var(--soft);font-size:13.5px}
 .findings .agents th:first-child{width:28%}
 .findings td{vertical-align:top}
+.findings .onsets th:first-child,.findings .onsets td:first-child{width:34%}
+.findings .onsets td{overflow-wrap:normal}
 .findings th:first-child,.findings td:first-child,.findings .questions th:nth-child(2),.findings .questions td:nth-child(2){text-align:left}
 .findings .questions td:nth-child(2){padding-left:12px}
 #transport.away{visibility:hidden}
@@ -150,6 +157,7 @@ footer p{max-width:78ch;margin-top:9px}
  #maps{grid-template-columns:minmax(0,1fr)}
  .pane .map{height:300px}
  .pane .near{height:360px}
+ .pane .side{height:280px}
  .picks.four{grid-template-columns:1fr 1fr}
  .under.two{grid-template-columns:minmax(0,1fr)}
  #scenes{display:grid;grid-template-columns:1fr 1fr}
@@ -175,7 +183,7 @@ footer p{max-width:78ch;margin-top:9px}
 </style>
 <header>
   <h1>An aircraft that decides what to find out</h1>
-  <p class="lede">A simulated reconnaissance aircraft loses GPS inside jammed airspace. It does not know exactly where it is, what the wind is doing, or where its targets are. At each decision it scores its plans by expected free energy: what a plan should achieve, plus what it should teach. These are recordings of whole flights. Beside each one flies the same aircraft with something simpler in charge: one that treats its best guess as the truth or, near other traffic, a fixed rule.</p>
+  <p class="lede">A simulated reconnaissance aircraft loses GPS inside jammed airspace. It does not know exactly where it is, what the wind is doing, or where its targets are. At each decision it scores its plans by expected free energy: what a plan should achieve, plus what it should teach. These are recordings of whole flights. Beside each one flies the same aircraft with something simpler in charge: one that treats its best guess as the truth, a fixed rule near other traffic, or a reflex that waits until its instruments show the danger.</p>
 </header>
 <nav id="scenes" aria-label="Scenes"></nav>
 <main id="viewer" aria-busy="true">
@@ -200,12 +208,21 @@ footer p{max-width:78ch;margin-top:9px}
     <span><i class="k blind"></i>Its sensor cannot see here</span>
     <span><i class="k ring"></i><span id="ringKey"></span></span>
   </div>
+  <div class="key approach">
+    <span><i class="k true"></i>Its own track</span>
+    <span><i class="k go solid"></i>Flown by the reflex</span>
+    <span><i class="k slow"></i>Under the safe speed margin</span>
+    <span><i class="k path"></i>The path down</span>
+    <span><i class="k wind"></i>The downburst's wind (hidden from the agent)</span>
+    <span><i class="k where"></i>Where the agent believes the downburst's centre is</span>
+    <span>Heights are stretched</span>
+  </div>
   <div class="cols">
     <section id="plan" aria-label="Plan panel"></section>
     <section id="strips" class="mission" aria-label="Streams over time">
       <div class="strip"><h2>Position uncertainty</h2><p class="read" id="sigmaRead"></p><canvas id="sigma" aria-label="Position uncertainty of both agents over the flight"></canvas></div>
       <div class="strip"><h2>Free energy at each update</h2><p class="read" id="feRead"></p><canvas id="fe" aria-label="Surprise at every belief update of the selected agent"></canvas></div>
-      <div class="strip"><h2>Precision, level by level</h2><p class="read" id="precRead"></p><canvas id="prec" aria-label="Precision of the mission level; the tactical and reflex lanes are empty"></canvas></div>
+      <div class="strip"><h2>Precision, level by level</h2><p class="read" id="precRead"></p><canvas id="prec" aria-label="Precision of the mission level; the tactical and reflex lanes are empty in this flight"></canvas></div>
       <div class="strip" id="tactical"><h2>Traffic</h2><p class="empty">There was no other traffic in this flight, so this recording's traffic stream is empty. "Keep it in view" shows an encounter.</p></div>
     </section>
     <section id="tstrips" class="traffic" aria-label="Streams over time">
@@ -213,10 +230,16 @@ footer p{max-width:78ch;margin-top:9px}
       <div class="strip"><h2>When the other aircraft was in view</h2><canvas id="tview" aria-label="Periods when each agent's sensor could see the other aircraft"></canvas></div>
       <div class="strip"><h2>Conflict risk</h2><p class="read" id="triskRead"></p><canvas id="trisk" aria-label="Chance of getting too close, for both agents over the encounter"></canvas></div>
     </section>
+    <section id="astrips" class="approach" aria-label="Streams over time">
+      <div class="strip"><h2>Airspeed</h2><p class="read" id="aspeedRead"></p><canvas id="aspeed" aria-label="Airspeed over stalling speed for both agents over the approach"></canvas></div>
+      <div class="strip"><h2>Chance of meeting the downburst shortly</h2><p class="read" id="ahazRead"></p><canvas id="ahaz" aria-label="Probability of meeting the downburst shortly, as each agent believes it"></canvas></div>
+      <div class="strip"><h2>Precision of the reflex</h2><p class="read" id="aprecRead"></p><canvas id="aprec" aria-label="Precision of the reflex level of both agents, against the level above"></canvas></div>
+    </section>
   </div>
 </main>
 <section id="results" class="findings" aria-label="Results over many maps"></section>
 <section id="traffic-results" class="findings" aria-label="Results over many encounters with other aircraft"></section>
+<section id="reflex-results" class="findings" aria-label="Results over many sudden hazards"></section>
 <div id="transport" role="group" aria-label="Playback">
   <button id="prev" aria-label="Previous decision"><svg viewBox="0 0 24 24"><path d="M5 4h2v16H5zM19 4v16L8 12z"/></svg></button>
   <button id="go" aria-label="Play"></button>
@@ -231,10 +254,11 @@ footer p{max-width:78ch;margin-top:9px}
     <p>The white aircraft is where it really is. The gold ring is where it believes it is. The agent never sees the white one. The small circle under each map zooms in on the belief: the gold ellipse should contain the true position <span data-later="runs.full.meta.ellipse_prob|pct0"></span> of the time. "Believes within" is the longer half-width of that ellipse. "Off by" is how far the belief really is from the truth.</p>
     <p>The compass shows the wind the agent has estimated, with a wedge for how unsure it is of the direction. The thin white arrow is the true steady wind.</p>
     <p>In the traffic scene the agent does not know what the other aircraft will do. It holds four possibilities and updates their odds with each sweep of its sensor, once a second. The ellipse is where it believes the other aircraft is, and the lines fanning out show where each possibility would take it. The sensor cannot see behind, in the shaded wedge.</p>
+    <p>The last scene is seen from the side. The aircraft is coming down toward a downburst: air that sinks, hits the ground and spreads. Flying through one means a headwind, then sinking air, then a tailwind, and each step after the first takes airspeed away. The gold bars under the ground line are the agent's odds of where its centre is. The agent feels only what the wind does to its own flight.</p>
     <p>A nat is a unit of information. Resolving one fair coin flip is worth a little under one nat. Mission outcomes are given values in nats too, so that finding something out and achieving something can be added up. The plan with the lowest G is preferred.</p>
   </details>
   <details><summary>What was recorded, and what was not</summary>
-    <p>Each scene was written down before it was flown: the map, the random seed, and the exact condition for the frame its button lands on. Each was then flown once. Where the expected thing did not happen, the text says so and nothing was adjusted.</p>
+    <p>Each scene was written down before it was flown: the map, the random seed, and the exact condition for the frame its button lands on. Each was then recorded once. The last two had been flown before, as tests, so what they would show was known. Where the expected thing did not happen, the text says so and nothing was adjusted.</p>
     <p>One flight per scene shows how a decision is made, not how often. How often is the comparison over many random maps, reported above.</p>
     <p>Every number on this page is read from the recording, and an automated check compares each one with the file. The page itself runs no model. The maps, wind, sensors and aircraft are simulated from public specifications.</p>
     <p id="prov"></p>
@@ -301,10 +325,17 @@ const SCENES = {
       ['scene.report.full_sure_of', 'left'], ['scene.report.rule_guess_at_loss', 'right'], ['scene.report.true_intent', 'left'], ['scene.report.rule_gave_more_room', true],
       ['scene.report.full_blind_before_sure', 0], ['scene.report.full_blind_only_after', true]]
   },
-  later2: {
+  scene6: {
     name: 'The early dodge',
-    title: 'Dodging a hazard before seeing it is not built yet',
-    text: ['The last scene will show a reflex that starts an emergency manoeuvre on a predicted hazard, before any sensor has detected it. The aircraft physics it needs is built and tested. The reflex itself has not been written, so there is nothing to play here.']
+    title: 'It escapes a downburst before its instruments show one',
+    text: [
+      'Both aircraft are coming down toward a downburst: a column of sinking air that spreads out when it reaches the ground. It gives a headwind first, then takes it away, and a heavy, slow aircraft can run out of airspeed as it goes. Neither agent can see it.',
+      'The full agent notices small differences between how it is flying and how it should be. At {{scene.moments[0].t|clock}} it puts the chance of meeting the downburst shortly at {{scene.report.p_at_escape|pct0}}, and starts to escape. Nothing it measures has crossed a limit yet. Its airspeed never falls below {{scene.report.lowest.full|f2}} times stalling speed. The safe margin is {{runs.full.reflex.meta.stall_margin|f2}}.',
+      'The detection-only agent holds the same kind of belief but may not act on it. It waits until it has measured a loss of {{runs.detect.reflex.meta.loss_limit|f0}} m/s. That comes {{scene.report.seconds_sooner|f0}} seconds after the full agent moved, and {{scene.report.seconds_late|f1}} seconds after its own margin had gone. It flies the same escape and sinks to {{scene.report.lowest.detect|f2}} times stalling speed.',
+      'This flight was built to show the difference. How often it happens is another matter, and was tested on other approaches: of {{scene.report.scored.n|f0}} with a downburst, the full agent lost its margin in {{scene.report.scored.lost.full|f0}} and the detection-only agent in {{scene.report.scored.lost.detect|f0}}. Against other aircraft, dodging early gained much less. Both results are below.'],
+    moments: [['escapes', 'Full agent starts its escape'], ['margin_gone', 'Detection-only agent is too slow'], ['reacts', 'Detection-only agent reacts']],
+    claims: [['scene.event', true], ['scene.predicted', true], ['scene.report.lost_margin.full', false], ['scene.report.lost_margin.detect', true],
+      ['scene.report.cause.full', 'inferred'], ['scene.report.cause.detect', 'detected'], ['scene.report.activations.full', 1], ['scene.report.activations.detect', 1]]
   }
 };
 
@@ -354,11 +385,44 @@ const TRAFFIC = {
   end: [
     'Weighing every possibility did help, but it was paid for: {{n8.hypotheses.h3.deviation.mean|f0}} m more straying per encounter. Valuing what it learns did not help. Any gain or loss from it is smaller than the {{n8.margin|f0}} points set in advance as worth caring about. That is the same answer the missions above gave.',
     'The last two questions come from {{n8.n_missions|f0}} full missions flown through traffic, each flown twice. Being told what dodging costs did not find more targets, and whether it keeps the aircraft safer is unresolved.',
-    'Those missions also showed a weakness nobody had asked about. Of the {{n8.missions.link.n|f0}} flown with the planner told, {{n8.missions.link.failures|f0}} failed, and of those not told, {{n8.missions.cut.failures|f0}}. All but {{n8.missions.failed_with_fuel|f0}} of these ran out of fuel. In the same conditions with no other traffic, none of {{n8.no_traffic.n|f0}} failed. Dodging uses fuel, and the failures traced since show what happens then. Once the fuel dips into its reserve, the mission planner rates every plan as equally bad, so it goes on searching when it could still fly home. That is a flaw in the planner, not a cost of traffic, and it is not fixed yet.'],
+    'Those missions also showed a weakness nobody had asked about. Of the {{n8.missions.link.n|f0}} flown with the planner told, {{n8.missions.link.failures|f0}} failed, and of those not told, {{n8.missions.cut.failures|f0}}. All but {{n8.missions.failed_with_fuel|f0}} of these ran out of fuel. In the same conditions with no other traffic, none of {{n8.no_traffic.n|f0}} failed. Dodging uses fuel, and the failures traced since show what happens then. Once the fuel dips into its reserve, the mission planner rates every plan as equally bad, so it goes on searching when it could still fly home. That is a flaw in the planner, not a cost of traffic. It has been fixed since. The missions and encounters on this page are from before the fix.'],
   claims: [['n8.beats_both', false], ['n8.link_helps', false], ['n8.hypotheses.h1.verdict', 'supported'],
     ['n8.hypotheses.h2.verdict', 'inconclusive'], ['n8.hypotheses.h2.lo', 0], ['n8.hypotheses.h3.verdict', 'supported'], ['n8.hypotheses.h3.bought', true],
     ['n8.hypotheses.h4.verdict', 'null shown'], ['n8.hypotheses.targets.verdict', 'null shown'],
     ['n8.hypotheses.losses.verdict', 'inconclusive'], ['n8.hypotheses.h1.bought', false], ['n8.no_traffic.failures', 0]]
+};
+
+const REFLEX = {
+  title: 'What the reflex did in {{n9.n_events|n0}} tests',
+  intro: [
+    'The reflex is the lowest of the three levels. When danger is seconds away it takes the controls, flies an emergency maneuver and hands back. Three agents flew the same tests. The full agent may act on a danger it infers. The detection-only agent holds the same beliefs but must wait until it measures one. The third has no reflex. The questions were written down before any scored flight.'],
+  agents: [['full', 'Full agent'], ['detect', 'Detection-only agent'], ['none', 'No reflex']],
+  shear: [
+    'Here acting early made the difference. By the time lost airspeed can be measured, it is mostly too late to win it back.'],
+  traffic: [
+    'These are aircraft picked up only {{n9.core[0]|f0}} to {{n9.core[1]|f0}} seconds before they would come too close: inside a small safety volume, much tighter than the ring in the traffic scene. Having a reflex helped. Acting on inference instead of waiting added little: {{n9.hypotheses.h1.mean|f1}} points, and the whole interval is below the {{n9.margin|f0}} points set in advance as worth caring about.'],
+  price: [
+    'That little was paid for. The full agent dodged more than twice as often as the detection-only agent and strayed further. Set against having no reflex, it kept {{n9.agents.full.prevented|f0}} aircraft out and let {{n9.agents.full.caused|f0}} in that would have passed clear. For the detection-only agent those counts are {{n9.agents.detect.prevented|f0}} and {{n9.agents.detect.caused|f0}}. The full agent also burned {{n9.agents.full.fuel_more|pct1}} more fuel than having no reflex, against {{n9.agents.detect.fuel_more|pct1}}. Real near-collisions hardly happened to anyone: {{n9.agents.none.nmac|f0}} with no reflex, {{n9.agents.detect.nmac|f0}} and {{n9.agents.full.nmac|f0}} with one.',
+    'The test set in advance had two halves: never clearly worse at any warning time, and better at the short ones. The first half held. The second did not, <b>so it was not passed</b>.'],
+  questions: [
+    ['h3', 'In a downburst, does acting early keep the speed margin more often?', 'share of approaches, detection-only minus full'],
+    ['h1', 'With late traffic, does acting early keep more aircraft out?', 'share of encounters, detection-only minus full'],
+    ['h7', 'Does having the reflex at all keep more out?', 'share of encounters, no reflex minus full'],
+    ['h4', 'At equal false alarms, does it clear more traffic than a reflex that dodges everything it detects?', 'share cleared, average gap between the two curves'],
+    ['h8', 'And more than the detection-only agent, at any detection range?', 'share cleared, average gap between the two curves']],
+  link: [
+    ['false', 'Does letting the levels above set its sensitivity cut false alarms?', 'per tour of two regions, not told minus told'],
+    ['through', 'Does it keep more aircraft out?', 'per tour of two regions, not told minus told']],
+  end: [
+    'The fourth result needs care. The reflex that dodges everything it detects raised false alarms on at least {{n9.roc.react_least_false|pct0}} of harmless traffic at every range tried, while the comparison runs only up to {{n9.roc.reach|pct0}}. In that stretch its curve is a straight line drawn from having no reflex, as laid down in advance. The plain numbers say it more simply. At its best it cleared {{n9.roc.react_best.cleared|pct0}} of the dangerous traffic and dodged {{n9.roc.react_best.false|pct0}} of the harmless. The full agent cleared {{n9.roc.full_best.cleared|pct0}} and dodged {{n9.roc.full_best.false|pct0}}.',
+    'The fifth says where that comes from. A reflex that waits for a detection, but asks its belief whether dodging would help, does about as well once it can detect from far enough away. Against traffic it is the belief that earns its keep, not the head start.',
+    'One more was expected to fail, and did. The reflex should never take over twice for one danger. It did so in {{n9.hypotheses.h6.twice|f0}} of {{n9.hypotheses.h6.events|n0}}.',
+    '"Null shown" means any difference is smaller than the size set in advance as worth caring about.'],
+  claims: [['n9.onset_test', false], ['n9.hypotheses.h1.verdict', 'null shown'], ['n9.hypotheses.h2.verdict', 'supported'],
+    ['n9.hypotheses.h3.verdict', 'supported'], ['n9.hypotheses.h4.verdict', 'supported'], ['n9.hypotheses.h6.verdict', 'opposite'],
+    ['n9.hypotheses.h7.verdict', 'supported'], ['n9.hypotheses.h8.verdict', 'null shown'], ['n9.hypotheses.false.verdict', 'null shown'],
+    ['n9.hypotheses.through.verdict', 'null shown'], ['n9.agents.full.dodges', 240], ['n9.agents.detect.dodges', 109],
+    ['n9.agents.none.nmac', 1]]
 };
 
 // The tactical view (N8): an encounter with another aircraft, from the
@@ -552,6 +616,154 @@ function trafficView(v) {
   return {open, paint, times};
 }
 
+// The reflex view (N9): an approach through wind shear, side on, from the `truth`
+// and `reflex` streams of the recording. Same rules as flight.js: nothing is
+// computed about the flight, numbers go through num(), and the canvases draw no
+// digits. `v` holds the viewer's helpers and its state.
+function approachView(v) {
+  const {$, num, at, canvas, who, color} = v;
+  const RUN = a => v.doc().runs[a], RF = a => RUN(a).reflex, LOG = a => RF(a).log;
+  const now = (a, t) => at(LOG(a).t, t), frame = (a, t) => at(RUN(a).truth.t, t);
+  let box = null, panelKey = '', gone = {};
+  // where the arrow keys stop: the start, each maneuver's start and end, the margin going
+  const times = a => [0, ...RF(a).maneuver.flatMap(e => [e.start, e.end]), ...(gone[a] == null ? [] : [gone[a]])].sort((x, y) => x - y);
+
+  // ------------------------------------------------------------------ setup
+  function open() {
+    panelKey = ''; gone = {};
+    for (const a of v.agents()) {
+      const i = RUN(a).truth.ratio.findIndex(q => q < RF(a).meta.stall_margin);
+      gone[a] = i < 0 ? null : RUN(a).truth.t[i];
+    }
+    const T = v.agents().map(a => RUN(a).truth);
+    box = {x0: Math.min(...T.map(r => r.x[0])), x1: Math.max(...T.map(r => r.x.at(-1))),
+      h1: 1.12 * Math.max(...T.flatMap(r => [Math.max(...r.h)]))};
+    $('maps').innerHTML = v.agents().map(a => `<div class="pane" style="--who:${color[a]}"><header id="head-${a}"></header>
+      <canvas class="map side" id="amap-${a}" role="img" aria-label="Side view of the approach flown by the ${who[a].toLowerCase()}"></canvas>
+      <div class="under two"><div class="intent" id="think-${a}"></div><dl id="stats-${a}"></dl></div></div>`).join('');
+  }
+
+  // --------------------------------------------------------------- side view
+  function silhouette(g, x, y, pitch, s) {
+    g.save(); g.translate(x, y); g.rotate(-pitch); g.scale(s, s); g.beginPath(); g.moveTo(22, 0);
+    for (const p of [[17, -4], [6, -4.5], [-15, -2.5], [-22, -11], [-25, -11], [-22, 1], [-10, 3], [14, 3.5]]) g.lineTo(...p);
+    g.closePath(); g.lineWidth = 2; g.strokeStyle = '#0a2332'; g.stroke(); g.fillStyle = '#fff'; g.fill();
+    g.fillStyle = '#0a2332'; g.fillRect(-4, -1.6, 12, 1.8); g.restore();
+  }
+  function drawMap(a) {
+    const r = RUN(a), tr = r.truth, M = r.meta, m = RF(a).meta, t = v.time(), i = frame(a, t), truth = $('truth').checked;
+    const [g, w, h] = canvas($('amap-' + a));
+    if (w < 40 || h < 40) return;
+    const strip = 26, ground = h - strip - 8, X = x => 10 + (x - box.x0) / (box.x1 - box.x0) * (w - 20), Y = z => ground - z / box.h1 * (ground - 8);
+    // the downburst's own wind, hidden from the agent
+    if (truth) {
+      const every = w < 480 ? 3 : 2, k = Math.min(w / 640, 1) * 1.5;
+      const xs = [...new Set(M.truth.wind.map(q => q[0]))];
+      g.strokeStyle = g.fillStyle = '#8fc7ff';
+      for (const [x, z, along, up] of M.truth.wind) {
+        const n = Math.hypot(along, up); if (xs.indexOf(x) % every || n < .8) continue;
+        const px = X(x), py = Y(z), dx = along * k, dy = -up * k, q = Math.hypot(dx, dy), ux = dx / q, uy = dy / q;
+        g.globalAlpha = Math.min(1, .25 + n / 18); g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(px - dx / 2, py - dy / 2); g.lineTo(px + dx / 2, py + dy / 2); g.stroke();
+        const ex = px + dx / 2, ey = py + dy / 2;
+        g.beginPath(); g.moveTo(ex + 3 * ux, ey + 3 * uy); g.lineTo(ex - 4 * ux - 3 * uy, ey - 4 * uy + 3 * ux); g.lineTo(ex - 4 * ux + 3 * uy, ey - 4 * uy - 3 * ux); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    // the path it was given, and the ground
+    g.strokeStyle = '#9fc6cc'; g.lineWidth = 1.2; g.setLineDash([2, 6]); g.beginPath();
+    for (const [x, z] of M.path) g.lineTo(X(x), Y(z));
+    g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#3b5a4c'; g.fillRect(0, ground, w, 3);
+    // where it believes the downburst's centre is
+    const B = RF(a).where, p = B.p[at(B.t, t)], top = Math.max(.25, ...p);
+    p.forEach((q, j) => {
+      const x0 = X(j * m.bin), x1 = X((j + 1) * m.bin), z = q / top * (strip - 4);
+      if (x0 > w) return;
+      g.fillStyle = '#ffc26d'; g.globalAlpha = .35 + .65 * q / top; g.fillRect(x0, ground + 5 + strip - 4 - z, Math.max(x1 - x0 - 1, 1), z);
+    });
+    g.globalAlpha = 1;
+    // its own track: the part flown under the margin, and the part flown by the reflex
+    const part = (test, c, lw) => {
+      g.strokeStyle = c; g.lineWidth = lw; g.lineJoin = 'round'; let on = false; g.beginPath();
+      for (let q = 0; q <= i; q++) {
+        if (test(q)) { on ? g.lineTo(X(tr.x[q]), Y(tr.h[q])) : g.moveTo(X(tr.x[q]), Y(tr.h[q])); on = true; } else on = false;
+      }
+      g.stroke();
+    };
+    const by = q => RF(a).maneuver.some(e => tr.t[q] >= e.start - 1e-6 && tr.t[q] < e.end);
+    part(() => true, '#f0fcffb0', 2.5); part(by, '#4ce8cb', 4); part(q => tr.ratio[q] < m.stall_margin, '#ff7d7d', 4);
+    silhouette(g, X(tr.x[i]), Y(tr.h[i]), tr.pitch[i], w < 420 ? .8 : 1);
+  }
+
+  function pane(a) {
+    const t = v.time(), i = frame(a, t), n = now(a, t), L = LOG(a), m = RF(a).meta, p = `runs.${a}`, truth = $('truth').checked;
+    const low = RUN(a).truth.ratio[i] < m.stall_margin;
+    $('head-' + a).innerHTML = `<b>${who[a]}: ${L.flying[n] ? 'Flying the escape' : 'On its way down'}</b><span class="${low ? 'off' : ''}">${low ? 'Too slow' : 'Speed margin held'}</span>`;
+    const row = (label, f, c) => `<div><span>${label}</span><u><i style="width:${100 * L[f][n]}%;background:${c}"></i></u><span>${num(`${p}.reflex.log.${f}[${n}]`, 'pct0')}</span></div>`;
+    $('think-' + a).innerHTML = `<h3>What it believes</h3>${row('A downburst is on this path', 'p_cell', '#ffc26d')}${row('It meets it shortly', 'p_hazard', '#ff9d6c')}
+      <p>Shortly means within ${num(p + '.reflex.meta.horizon', 'f0')} seconds.</p>`;
+    $('stats-' + a).innerHTML = [
+      ['Time', num(`${p}.truth.t[${i}]`, 'clock')],
+      ['Height', num(`${p}.truth.h[${i}]`, 'f0') + ' m'],
+      ['Airspeed', num(`${p}.truth.V[${i}]`, 'f1') + ' m/s'],
+      ['Over stalling', num(`${p}.truth.ratio[${i}]`, 'f2') + ' times'],
+      ['Tailwind', truth ? num(`${p}.truth.tail[${i}]`, 'f1') + ' m/s' : 'hidden'],
+      ['Updraft', truth ? num(`${p}.truth.up[${i}]`, 'f1') + ' m/s' : 'hidden']
+    ].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('');
+  }
+
+  // ---------------------------------------------------------------- strips
+  const level = (q, w, y) => { q.setLineDash([4, 4]); q.strokeStyle = '#7b8f92'; q.lineWidth = 1; q.beginPath(); q.moveTo(6, y); q.lineTo(w - 6, y); q.stroke(); q.setLineDash([]); };
+  function lines(id, key, series, dashed, lo, hi) {
+    v.cached($(id), key, (q, w, h) => {
+      const Y = x => h - 5 - (x - lo) / (hi - lo) * (h - 10);
+      level(q, w, Y(dashed));
+      for (const a of v.agents()) {
+        const [t, y] = series(a), s = Math.max(1, Math.floor(t.length / (3 * w)));
+        q.strokeStyle = color[a]; q.lineWidth = 2; q.beginPath();
+        for (let i = 0; i < t.length; i += s) q.lineTo(v.X(t[i], w), Y(y[i]));
+        q.stroke();
+      }
+    });
+  }
+  function strips() {
+    const id = v.id(), m = RF('full').meta, M = 'runs.full.reflex.meta', R = v.agents().map(a => RUN(a).truth.ratio);
+    lines('aspeed', id, a => [RUN(a).truth.t, RUN(a).truth.ratio], m.stall_margin, Math.min(...R.map(r => Math.min(...r))) - .02, Math.max(...R.map(r => Math.max(...r))));
+    lines('ahaz', id, a => [LOG(a).t, LOG(a).p_hazard], m.engage, 0, 1);
+    lines('aprec', id, a => [LOG(a).t, LOG(a).precision], m.pi_tactical, 0, Math.max(...v.agents().map(a => Math.max(...LOG(a).precision))));
+    const item = (a, x) => `<span class="item"><i style="background:${color[a]}"></i>${who[a]} ${x}</span>`;
+    const each = f => v.agents().map(a => item(a, f(a))).join('');
+    $('aspeedRead').innerHTML = each(a => num(`runs.${a}.truth.ratio[${frame(a, v.time())}]`, 'f2')) + ` Times stalling speed. The dashed line is the safe margin, ${num(M + '.stall_margin', 'f2')}.`;
+    $('ahazRead').innerHTML = each(a => num(`runs.${a}.reflex.log.p_hazard[${now(a, v.time())}]`, 'pct0')) + ` The full agent may act above the dashed line, ${num(M + '.engage', 'pct0')}. The other may not act on this at all.`;
+    $('aprecRead').innerHTML = each(a => num(`runs.${a}.reflex.log.precision[${now(a, v.time())}]`, 'f2')) + ` The level with the most precision flies. The dashed line is the level above, fixed at ${num(M + '.pi_tactical', 'f0')}.`;
+  }
+
+  // ----------------------------------------------------------- decision panel
+  function panel() {
+    const a = v.agent(), n = now(a, v.time()), key = [v.id(), a, n].join();
+    if (key === panelKey) return;
+    panelKey = key;
+    const L = LOG(a), p = `runs.${a}.reflex`, l = f => `${p}.log.${f}[${n}]`, M = p + '.meta', on = L.flying[n];
+    const k = RF(a).maneuver.findLastIndex(e => e.start <= L.t[n] + 1e-6), E = `${p}.maneuver[${k}]`;
+    const mark = ok => ok ? '<b>yes</b>' : 'no';
+    $('plan').innerHTML = `
+      <div class="tabs">${v.agents().map(q => `<button data-agent="${q}" aria-pressed="${q === a}">${who[q]}</button>`).join('')}</div>
+      <h2>${on ? 'The reflex is flying the escape' : 'The reflex leaves it to the levels above'}</h2>
+      <p class="sub">It looks again ${num(p + '.rate_hz', 'f0')} times a second. This look was at ${num(l('t'), 'clock')}.</p>
+      <h3>What can set it off</h3>
+      <table class="triggers"><thead><tr><th></th><th>Now</th><th>Needs</th><th>Set off</th></tr></thead><tbody>
+        <tr class="${a === 'full' ? '' : 'mute'}"><td>Inferred: the chance of meeting the downburst shortly</td><td>${num(l('p_hazard'), 'pct1')}</td><td>${num(M + '.engage', 'pct1')}</td><td>${a === 'full' ? mark(L.p_hazard[n] >= RF(a).meta.engage) : 'barred'}</td></tr>
+        <tr><td>Measured: airspeed lost, averaged over a second (m/s)</td><td>${num(l('loss'), 'f1')}</td><td>${num(M + '.loss_limit', 'f1')}</td><td>${mark(L.detected[n])}</td></tr></tbody></table>
+      <h3>${on ? 'Why it took over, at ' + num(E + '.start', 'clock') : 'Would an escape help from here?'}</h3>
+      <table><thead><tr><th>Chance of losing the speed margin</th><th></th></tr></thead><tbody>
+        <tr><td>If it ${on ? 'had gone' : 'goes'} on</td><td>${num(on ? E + '.risk_on' : l('risk_on'), 'pct1')}</td></tr><tr><td>If it ${on ? 'escaped then' : 'starts the escape now'}</td><td>${num(on ? E + '.risk_escape' : l('risk_escape'), 'pct1')}</td></tr></tbody></table>
+      <p class="sub">Both come from a table flown in advance. Losing the aircraft is priced at ${num(M + '.price', 'f0')} nats, and going on starts with a head start of ${num(M + '.habit', 'f0')}. So the escape is flown only if it lowers the chance by enough to pay for that.${on ? ` It hands back once the chance of meeting the downburst shortly is under ${num(M + '.release', 'pct0')} and nothing is detected.` : ''}</p>`;
+  }
+  const paint = () => { for (const a of v.agents()) { drawMap(a); pane(a); } strips(); panel(); };
+  return {open, paint, times};
+}
+
 // Plays back replay schema 1.0 (python/interface/replay.py). It computes
 // nothing about the flight: every quantity is a field of the file, read at
 // the last sample at or before the current time. Numbers reach the page only
@@ -560,9 +772,9 @@ function trafficView(v) {
 // no digits.
 const viewer = (() => {
   const SCHEMA = '1.0';
-  let AGENTS = ['full', 'ce'], traffic = null;     // traffic: the tactical view, while an encounter plays
-  const who = {full: 'Full agent', ce: 'Best-guess agent', goal_only: 'Goal-only', rule: 'Rule-based agent'};
-  const color = {full: '#009068', ce: '#8651bf', rule: '#a5620a'};
+  let AGENTS = ['full', 'ce'], other = null;       // the view of another level, while its scene plays
+  const who = {full: 'Full agent', ce: 'Best-guess agent', goal_only: 'Goal-only', rule: 'Rule-based agent', detect: 'Detection-only agent'};
+  const color = {full: '#009068', ce: '#8651bf', rule: '#a5620a', detect: '#a5620a'};
   const family = {
     ig_nav: ['learn', 'Learn wind and sensor errors'], ig_search: ['learn', 'Learn where targets are'],
     u_confirm: ['gain', 'Confirm a target'], u_detect: ['gain', 'Detect a target'],
@@ -576,10 +788,10 @@ const viewer = (() => {
   const $ = id => document.getElementById(id);
   const cache = {};
   let doc = null, id = '', time = 0, end = 0, agent = 'full', row = null, raf = 0, last = 0;
-  let view = {}, box = null, panelKey = '', current = '', n5 = null, n8 = null;
+  let view = {}, box = null, panelKey = '', current = '', n5 = null, n8 = null, n9 = null;
 
   // ---------------------------------------------------------------- numbers
-  const path = p => p.match(/[^.[\]]+/g).reduce((o, k) => o == null ? o : o[k], /^n[58]\./.test(p) ? {n5, n8} : doc);
+  const path = p => p.match(/[^.[\]]+/g).reduce((o, k) => o == null ? o : o[k], /^n[589]\./.test(p) ? {n5, n8, n9} : doc);
   const plain = s => /^-0(\.0+)?$/.test(s) ? s.slice(1) : s;
   const two = v => String(v).padStart(2, '0');
   const show = {
@@ -616,6 +828,7 @@ const viewer = (() => {
     for (const r of Object.values(raw.runs)) {
       for (const k of ['truth', 'score', 'free_energy']) r[k] = table(r[k]);
       r.mission.belief = table(r.mission.belief);
+      if (r.reflex.built) r.reflex.log = table(r.reflex.log);
     }
     return raw;
   }
@@ -625,7 +838,7 @@ const viewer = (() => {
     while (a < b) { const m = (a + b) >> 1; if (ts[m] <= t + 1e-6) a = m + 1; else b = m; }
     return Math.max(a - 1, 0);
   }
-  const decisionTimes = a => traffic ? traffic.times(a) : view[a].dt;
+  const decisionTimes = a => other ? other.times(a) : view[a].dt;
   const decisionIndex = (a, t) => at(view[a].dt, t);
 
   // --------------------------------------------------------------- drawing
@@ -770,7 +983,7 @@ const viewer = (() => {
     cached($('prec'), id + agent, (q, w, h) => {
       const run = doc.runs[agent], y = k => 22 + k * (h - 28) / 2, stop = run.truth.t.at(-1);
       q.font = '12px system-ui,sans-serif'; q.textBaseline = 'middle';
-      ['Mission', 'Tactical, no other traffic in this flight', 'Reflex, not built yet'].forEach((s, k) => {
+      ['Mission', 'Tactical, no other traffic in this flight', 'Reflex, not used in this flight'].forEach((s, k) => {
         q.fillStyle = k ? '#7b8f92' : '#162f36'; q.textAlign = 'left'; q.fillText(s, 6, y(k) - 11);
         if (k) { q.setLineDash([2, 5]); q.strokeStyle = '#a9b9b8'; q.lineWidth = 1; } else { q.strokeStyle = color[agent]; q.lineWidth = 2.5; }
         q.beginPath(); q.moveTo(X(0, w), y(k)); q.lineTo(X(k ? end : stop, w), y(k)); q.stroke(); q.setLineDash([]);
@@ -789,7 +1002,7 @@ const viewer = (() => {
       <span class="item">accuracy ${num(`${p}.accuracy[${i}]`, 'f2')}</span><span class="item">surprise ${num(`${p}.surprise[${i}]`, 'f2')} nats</span>
       <br><span class="item"><i style="background:#009068"></i>navigation</span><span class="item"><i style="background:#d0602a"></i>search map</span>
       Dots are surprise, from ${num(`${p}.surprise[${view[agent].feLow}]`, 'f0')} to ${num(`${p}.surprise[${view[agent].feHigh}]`, 'f0')}.`;
-    $('precRead').innerHTML = `The mission level runs at a fixed ${num(`runs.${agent}.meta.gamma`, 'f0')}. A reflex taking over would show here as a spike.`;
+    $('precRead').innerHTML = `The mission level runs at a fixed ${num(`runs.${agent}.meta.gamma`, 'f0')}. A reflex taking over would show here as a spike. "The early dodge" has one.`;
   }
 
   // ------------------------------------------------------------------ panes
@@ -870,7 +1083,7 @@ const viewer = (() => {
   // ------------------------------------------------------------ whole frame
   function paint() {
     if (!doc) return;
-    if (traffic) traffic.paint();
+    if (other) other.paint();
     else { for (const a of AGENTS) { drawMap(a); pane(a); } drawStrips(); readouts(); panel(); }
     $('clock').value = time;
     const long = AGENTS.find(a => doc.runs[a].truth.t.at(-1) === end), t = doc.runs[long].truth.t;
@@ -884,7 +1097,7 @@ const viewer = (() => {
   function pause() { cancelAnimationFrame(raf); raf = 0; icon(); }
   function seek(t) { pause(); time = Math.max(0, Math.min(t, end)); paint(); }
   function tick(now) {
-    time = Math.min(end, time + Math.min(.1, (now - last) / 1000) * +$('rate').value * (traffic ? .05 : 1)); last = now;
+    time = Math.min(end, time + Math.min(.1, (now - last) / 1000) * +$('rate').value * (other ? .05 : 1)); last = now;
     if (time >= end) { seek(end); return; }
     paint(); raf = requestAnimationFrame(tick);
   }
@@ -939,17 +1152,17 @@ const viewer = (() => {
     if (current !== name) return;                  // another scene was chosen meanwhile
     doc = cache[name]; id = name; row = null; panelKey = ''; agent = 'full'; view = {};
     AGENTS = Object.keys(doc.runs);
-    traffic = doc.runs.full.meta.kind === 'encounter' ? encounter : null;
-    for (const e of document.querySelectorAll('.mission')) e.hidden = !!traffic;
-    for (const e of document.querySelectorAll('.traffic')) e.hidden = !traffic;
-    for (const k of ['cellKey', 'ringKey', 'sigmaRead', 'feRead', 'precRead', 'tsureRead', 'triskRead']) $(k).innerHTML = '';   // nothing of the last scene stays
+    const kind = {encounter: 'traffic', approach: 'approach'}[doc.runs.full.meta.kind] || 'mission';
+    other = {traffic: encounter, approach}[kind] || null;
+    for (const k of ['mission', 'traffic', 'approach']) for (const e of document.querySelectorAll('.' + k)) e.hidden = k !== kind;
+    for (const k of ['cellKey', 'ringKey', 'sigmaRead', 'feRead', 'precRead', 'tsureRead', 'triskRead', 'aspeedRead', 'ahazRead', 'aprecRead']) $(k).innerHTML = '';   // nothing of the last scene stays
     end = Math.max(...AGENTS.map(a => doc.runs[a].truth.t.at(-1)));
     $('clock').max = end;
-    if (traffic) traffic.open(); else openMission();
+    if (other) other.open(); else openMission();
     $('ticks').innerHTML = AGENTS.flatMap(a => decisionTimes(a).map(t => `<i class="${a}" style="left:${100 * t / end}%;--who:${color[a]}"></i>`)).join('');
     document.querySelectorAll('[data-later]').forEach(e => { const [q, f] = e.dataset.later.split('|'); e.innerHTML = num(q, f); });
     const v = 'runs.full.meta.provenance';
-    $('prov').innerHTML = `This scene: ${traffic ? 'encounter' : 'map'} <code>${num('scene.fixture', 'str')}</code>, seed ${num('scene.seed', 'str')}, replay schema ${num('schema', 'str')}, simulation commit <code>${num(v + '.commit', 'hash')}</code>.`;
+    $('prov').innerHTML = `This scene: ${{mission: 'map', traffic: 'encounter', approach: 'approach'}[kind]} <code>${num('scene.fixture', 'str')}</code>, seed ${num('scene.seed', 'str')}, replay schema ${num('schema', 'str')}, simulation commit <code>${num(v + '.commit', 'hash')}</code>.`;
     story(); seek(0);
     $('viewer').setAttribute('aria-busy', false);
   }
@@ -997,8 +1210,30 @@ const viewer = (() => {
       ${R.end.map(t => `<p>${fill(t)}</p>`).join('')}
       <p>"Null shown" means any difference is smaller than the size set in advance as worth caring about. "Inconclusive" means these flights cannot tell.</p>`;
   }
-  const encounter = trafficView({$, num, at, canvas, plane, who, color, cached, X, doc: () => doc, id: () => id,
-    agents: () => AGENTS, time: () => time, end: () => end, agent: () => agent, row: () => row});
+  function reflexResults() {                      // H9.1 to H9.8, from replays/n9_results.json
+    const R = REFLEX, H = 'n9.hypotheses.', A = 'n9.agents.';
+    const ci = (q, f) => `${num(q + '.mean', f)} <small>[${num(q + '.lo', f)}, ${num(q + '.hi', f)}]</small>`;
+    const ask = (rows, f, level, unit) => `<table class="questions"><thead><tr><th>Question</th><th>Measured as</th><th>${unit} [${num(level, level.includes('link') ? 'pct1' : 'pct0')} interval]</th><th>Result</th></tr></thead><tbody>
+      ${rows.map(([id, q, m]) => `<tr><td>${q}</td><td>${m}</td><td>${ci(H + id, f)}</td><td>${num(H + id + '.verdict', 'str')}</td></tr>`).join('')}</tbody></table>`;
+    const text = ts => ts.map(t => `<p>${fill(t)}</p>`).join('');
+    $('reflex-results').innerHTML = `<h2>${fill(R.title)}</h2>${text(R.intro)}
+      <h3>Wind shear</h3>${text(R.shear)}
+      <table class="agents"><thead><tr><th></th><th>Lost its speed margin in a downburst</th><th>Escaped when there was no danger</th></tr></thead><tbody>
+      ${R.agents.map(([a, name]) => `<tr><td>${name}</td><td>${num(A + a + '.margin_lost', 'f0')} of ${num('n9.n_cells', 'f0')}</td><td>${num(A + a + '.calm_escapes', 'f0')} of ${num('n9.n_calm', 'f0')}</td></tr>`).join('')}</tbody></table>
+      <h3>Other aircraft, seen late</h3>${text(R.traffic)}
+      <table class="agents"><thead><tr><th></th><th>Let the other aircraft in</th><th>Times it dodged</th><th>Strayed from its path, on average (m)</th></tr></thead><tbody>
+      ${R.agents.map(([a, name]) => `<tr><td>${name}</td><td>${num(A + a + '.breaches', 'f0')} of ${num('n9.n_traffic', 'f0')}</td><td>${num(A + a + '.dodges', 'f0')}</td><td>${num(A + a + '.deviation', 'f0')}</td></tr>`).join('')}</tbody></table>
+      ${text(R.price)}
+      <table class="onsets"><thead><tr><th>Let in, by seconds of warning</th>${n9.onsets.map((o, i) => `<th>${num(`n9.onsets[${i}].onset`, 'f0')}</th>`).join('')}</tr></thead><tbody>
+      ${R.agents.map(([a, name]) => `<tr><td>${name}</td>${n9.onsets.map((o, i) => `<td>${num(`n9.onsets[${i}].let_in.${a}`, 'pct0')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <h3>The questions written down before any of it was scored</h3>
+      ${ask(R.questions, 's1', 'n9.interval', 'Difference in points')}
+      ${ask(R.link, 's2', 'n9.link_interval', 'Difference per tour')}
+      ${text(R.end)}`;
+  }
+  const helpers = {$, num, at, canvas, plane, who, color, cached, X, doc: () => doc, id: () => id,
+    agents: () => AGENTS, time: () => time, end: () => end, agent: () => agent, row: () => row};
+  const encounter = trafficView(helpers), approach = approachView(helpers);
   function init() {
     if (window.IntersectionObserver)                // the playback bar steps aside for the results
     {
@@ -1014,6 +1249,9 @@ const viewer = (() => {
     fetch('replays/n8_results.json').then(r => { if (!r.ok) throw Error(); return r.json(); })
       .then(d => { n8 = d; trafficResults(); },
             () => { $('traffic-results').innerHTML = '<p class="error">The traffic results could not be loaded. Reload the page to try again.</p>'; });
+    fetch('replays/n9_results.json').then(r => { if (!r.ok) throw Error(); return r.json(); })
+      .then(d => { n9 = d; reflexResults(); },
+            () => { $('reflex-results').innerHTML = '<p class="error">The reflex results could not be loaded. Reload the page to try again.</p>'; });
     $('scenes').innerHTML = Object.entries(SCENES).map(([k, s]) => `<button data-scene="${k}" class="${s.moments ? '' : 'later'}">${s.name}</button>`).join('');
     $('scenes').onclick = e => { const b = e.target.closest('button'); if (b) { history.replaceState(null, '', '#' + b.dataset.scene); open(b.dataset.scene); } };
     $('story').onclick = e => {
@@ -1025,7 +1263,7 @@ const viewer = (() => {
       if (a) { agent = a.dataset.agent; row = null; paint(); $('plan').querySelector(`[data-agent=${agent}]`).focus(); }
       if (r) { row = r.dataset.row; paint(); $('plan').querySelector(`[data-row="${row}"]`)?.focus(); }
     };
-    for (const c of ['sigma', 'fe', 'prec', 'tsure', 'trisk', 'tview']) $(c).onclick = e => seek((e.offsetX - 6) / (e.target.clientWidth - 12) * end);
+    for (const c of ['sigma', 'fe', 'prec', 'tsure', 'trisk', 'tview', 'aspeed', 'ahaz', 'aprec']) $(c).onclick = e => seek((e.offsetX - 6) / (e.target.clientWidth - 12) * end);
     $('clock').oninput = e => seek(+e.target.value);
     $('go').onclick = play; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
     $('truth').onchange = $('heat').onchange = paint;
